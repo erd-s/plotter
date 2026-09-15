@@ -212,7 +212,7 @@ class WeeksGridV2:
                 + self.cell_height
                 + self.padding
                 + (self.cell_height * self.top_section_lines)
-                + self.space_between_sections
+                + (self.space_between_sections if self.top_section_lines != 0 else 0)
             )
             week_height = self.cell_height * self.bottom_section_lines
 
@@ -275,7 +275,7 @@ class WeeksGridV2:
                 + self.cell_height
                 + self.padding
                 + (self.cell_height * self.top_section_lines)
-                + self.space_between_sections
+                + (self.space_between_sections if self.top_section_lines != 0 else 0)
             )
             header_height = self.cell_height * self.bottom_section_lines
             draw_grid_v3(
