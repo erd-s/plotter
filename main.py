@@ -1,7 +1,7 @@
 from utils.plotter_interface.visualizer.visualized_plotter import VisualizedPlotter
 from utils.plotter_interface.pen_plotter.pen_plotter import PenPlotter
 from utils.plotter_interface.PlotterInterface import PlotterInterface
-from projects.weeks_grid.weeks_grid_v2 import WeeksGridV2
+from projects.weeks_grid.weeks_grid_v2_basic import WeeksGridV2Basic
 from projects.margin import draw_margin
 
 import time
@@ -47,22 +47,15 @@ def run():
     setup_plotter(plotter)
     start_time = time.perf_counter()
     inset = 0.2
-    project = WeeksGridV2(
-        weeks=3,
-        top_section_lines=0,
-        bottom_section_lines=16,
+    project = WeeksGridV2Basic(
+        weeks=1,
         origin_x=effective_x_start() + inset,
         origin_y=effective_y_start() + inset,
         height=effective_height() - (inset * 2),
         width=effective_width() - (inset * 2),
-        column_one_width=1.25,
         padding=0.2,
     )
-    project.draw_header_column_top_section(plotter=plotter, draw_grid=False)
-    project.draw_top_section(plotter=plotter, draw_grid=False)
     project.draw_header_row_top_section(plotter=plotter)
-    project.draw_bottom_section(plotter=plotter, draw_grid=True)
-    project.draw_header_column_bottom_section(plotter=plotter, draw_grid=True)
     draw_margin(plotter=plotter)
     end_time = time.perf_counter()
     print(f"Time Elapsed: {end_time - start_time:0.2f} seconds.")
