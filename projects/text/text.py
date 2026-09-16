@@ -183,13 +183,13 @@ class SidewaysText:
             )
             paths = letter_path.letter_path()
             for path in paths:
-                rotated_path = rotated_path(
+                rp = rotated_path(
                     path,
                     degrees=90,
                     rotation_x=self.origin_x,
                     rotation_y=origin_y_adjusted,
                 )
-                self.plotter.draw_path(rotated_path)
+                self.plotter.draw_path(rp)
 
     def text_paths(self):
         y_adjustment_multiplier = self._letter_height + self._tracking

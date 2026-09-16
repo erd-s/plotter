@@ -36,7 +36,7 @@ def tear_down_plotter(plotter):
 
 
 def run():
-    plotter = VisualizedPlotter(
+    plotter = PenPlotter(
         clip_to_bounds=False,
         x_min=effective_x_start(),
         x_max=effective_x_end(),
@@ -46,7 +46,7 @@ def run():
 
     setup_plotter(plotter)
     start_time = time.perf_counter()
-    inset = 0.4
+    inset = 0.1
     project = WeeksGridV2Basic(
         weeks=1,
         origin_x=effective_x_start() + inset,
@@ -55,9 +55,8 @@ def run():
         width=effective_width() - (inset * 2),
         padding=0.2,
     )
-    project.draw_header_row_top_section(plotter=plotter)
-    project.draw_day_boxes(plotter=plotter)
-    draw_margin(plotter=plotter)
+    project.draw(plotter=plotter)
+    # draw_margin(plotter=plotter)
     end_time = time.perf_counter()
     print(f"Time Elapsed: {end_time - start_time:0.2f} seconds.")
 
