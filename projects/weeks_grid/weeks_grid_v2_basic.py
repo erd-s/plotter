@@ -1,6 +1,7 @@
 from projects.grid import draw_grid_v3
 from utils.plotter_interface import PlotterInterface
 from projects.border.border import draw_border_right
+from projects.rectangles.rectangle import draw_rectangle
 from projects.text.text import HorizontalText
 
 
@@ -16,6 +17,7 @@ class WeeksGridV2Basic:
     shadow_depth: float
     shadow_angle: int = 30
     space_between_sections: float = 0.3
+    day_text_height: float = 0.1
 
     def __init__(
         self,
@@ -39,7 +41,8 @@ class WeeksGridV2Basic:
         self.shadow_depth = self.padding / 10 if with_shadow else 0
 
     def draw_header_row_top_section(
-        self, plotter: PlotterInterface, boxes_per_day: int = 1
+        self,
+        plotter: PlotterInterface,
     ):
         for w in range(self.weeks):
             for d in range(7):
@@ -59,22 +62,46 @@ class WeeksGridV2Basic:
                 elif d == 6:
                     text = "s"
 
-                text_width = 0.1
                 text_origin_x = (
                     self.origin_x
                     + ((self.week_column_width / 7) * d)
                     + (self.week_column_width / 7) / 2
-                    - (text_width / 2)
+                    - (self.day_text_height / 2)
                     + (self.week_column_width * w)
                     + (self.padding * w)
                 )
-                text_origin_y = self.origin_y + text_width
+                text_origin_y = self.origin_y + self.day_text_height
                 text = HorizontalText(
                     plotter=plotter,
                     text=text,
                     origin_x=text_origin_x,
                     origin_y=text_origin_y,
-                    width=text_width,
-                    height=text_width,
+                    width=self.day_text_height,
+                    height=self.day_text_height,
                 )
                 text.draw_text()
+
+    def draw_day_boxes(self, plotter: PlotterInterface):
+        for w in range(self.weeks):
+            for d in range(7):
+                height = self.height - self.day_text_height - self.padding
+                width = (self.week_column_width / 7) - (self.padding / 4)
+                center_x = (
+                    self.origin_x
+                    + ((self.week_column_width / 7) * d)
+                    + (self.week_column_width / 7) / 2
+                    + (self.week_column_width * w)
+                    + (self.padding * w)
+                )
+                center_y = (
+                    self.origin_y
+                    + (height / 2)
+                    + (self.padding + self.day_text_height) * 2
+                )
+                draw_rectangle(
+                    plotter=plotter,
+                    height=height,
+                    width=width,
+                    center_x=center_x,
+                    center_y=center_y,
+                )

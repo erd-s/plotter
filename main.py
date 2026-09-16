@@ -46,7 +46,7 @@ def run():
 
     setup_plotter(plotter)
     start_time = time.perf_counter()
-    inset = 0.2
+    inset = 0.4
     project = WeeksGridV2Basic(
         weeks=1,
         origin_x=effective_x_start() + inset,
@@ -56,6 +56,7 @@ def run():
         padding=0.2,
     )
     project.draw_header_row_top_section(plotter=plotter)
+    project.draw_day_boxes(plotter=plotter)
     draw_margin(plotter=plotter)
     end_time = time.perf_counter()
     print(f"Time Elapsed: {end_time - start_time:0.2f} seconds.")

@@ -103,7 +103,8 @@ class WeeksGridV2:
                 plotter.line(line_width, 0)
 
     def draw_header_row_top_section(
-        self, plotter: PlotterInterface, boxes_per_day: int = 1
+        self,
+        plotter: PlotterInterface,
     ):
         for w in range(self.weeks):
             for d in range(7):
