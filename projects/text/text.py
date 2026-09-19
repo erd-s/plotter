@@ -26,7 +26,7 @@ class HorizontalText:
         self.text = text
         self.origin_x = origin_x
         self.origin_y = origin_y
-        self.width = width if width else len(text) * 0.25
+        self.width = width if width else (len(text) * (height * 1.2))
 
         self._tracking = (self.width / (len(text))) / 5
         self._letter_width = (

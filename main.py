@@ -1,7 +1,7 @@
 from utils.plotter_interface.visualizer.visualized_plotter import VisualizedPlotter
 from utils.plotter_interface.pen_plotter.pen_plotter import PenPlotter
 from utils.plotter_interface.PlotterInterface import PlotterInterface
-from projects.weeks_grid.weeks_grid_v2_basic import WeeksGridV2Basic
+from projects.complete.envelope_address import Envelope
 from projects.margin import draw_margin
 
 import time
@@ -36,7 +36,7 @@ def tear_down_plotter(plotter):
 
 
 def run():
-    plotter = PenPlotter(
+    plotter = VisualizedPlotter(
         clip_to_bounds=False,
         x_min=effective_x_start(),
         x_max=effective_x_end(),
@@ -46,17 +46,21 @@ def run():
 
     setup_plotter(plotter)
     start_time = time.perf_counter()
-    inset = 0.1
-    project = WeeksGridV2Basic(
-        weeks=1,
-        origin_x=effective_x_start() + inset,
-        origin_y=effective_y_start() + inset,
-        height=effective_height() - (inset * 2),
-        width=effective_width() - (inset * 2),
-        padding=0.2,
+    envelope = Envelope(
+        plotter=plotter,
+        envelope_origin_x=effective_x_start(),
+        envelope_origin_y=effective_y_start(),
+        envelope_width=effective_width(),
+        envelope_height=effective_height(),
+        from_name="",
+        from_line_one="",
+        from_line_two="",
+        to_name="",
+        to_line_one="",
+        to_line_two="",
     )
-    project.draw(plotter=plotter)
-    # draw_margin(plotter=plotter)
+    envelope.draw()
+    draw_margin(plotter=plotter, delta=-0.2)
     end_time = time.perf_counter()
     print(f"Time Elapsed: {end_time - start_time:0.2f} seconds.")
 
