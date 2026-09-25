@@ -117,7 +117,10 @@ class RandomArrangementObjectGrid:
         while len(square_set) > 0:
             print(f"square set length = {len(square_set)}")
             start_index = random.choice(square_set)
-            end_index = random.choice(square_set)
+            list_from_square_set_bigger_than_start_index = list(
+                filter(lambda i: i >= start_index, square_set)
+            )
+            end_index = random.choice(list_from_square_set_bigger_than_start_index)
             print(f"random squares = {start_index, end_index}")
             area_origin_x = list_of_square_coords[start_index][0]
             area_origin_y = list_of_square_coords[start_index][1]
