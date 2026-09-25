@@ -114,6 +114,8 @@ class RandomArrangementObjectGrid:
             range(0, (self.grid_size_horizontal * self.grid_size_vertical))
         )
 
+        excluded_areas = []
+
         while len(square_set) > 0:
             print(f"square set length = {len(square_set)}")
             start_index = random.choice(square_set)
@@ -127,12 +129,34 @@ class RandomArrangementObjectGrid:
             area_end_x = list_of_square_coords[end_index][2]
             area_end_y = list_of_square_coords[end_index][3]
 
+            should_exclude = False
+            for excluded in excluded_areas:
+                excluded_start_x = excluded[0]
+                excluded_start_y = excluded[1]
+                excluded_end_x = excluded[2]
+                excluded_end_y = excluded[3]
+                if (
+                    excluded_start_x >= area_origin_x
+                    and excluded_start_y >= area_origin_y
+                    and excluded_end_x <= area_end_x
+                    and excluded_end_y <= area_end_y
+                ):
+                    should_exclude = True
+                    break
+
+            if should_exclude:
+                continue
+
             self.object_logic(
                 plotter=plotter,
                 area_origin_x=area_origin_x,
                 area_origin_y=area_origin_y,
                 area_end_x=area_end_x,
                 area_end_y=area_end_y,
+            )
+
+            excluded_areas.append(
+                [area_origin_x, area_origin_y, area_end_x, area_end_y]
             )
 
             # remove from square set
