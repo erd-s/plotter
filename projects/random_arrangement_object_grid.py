@@ -69,7 +69,7 @@ class RandomArrangementObjectGrid:
             )
 
         # build set
-        list_of_square_coords = {}
+        list_of_square_coordinates = {}
 
         for i in range(self.grid_size_horizontal * self.grid_size_vertical):
             self.current_index = i
@@ -92,7 +92,7 @@ class RandomArrangementObjectGrid:
             self.square_start_y = self.square_center_y - (self.square_height * 0.5)
             self.square_end_y = self.square_center_y + (self.square_height * 0.5)
 
-            list_of_square_coords[self.current_index] = [
+            list_of_square_coordinates[self.current_index] = [
                 self.square_start_x,
                 self.square_start_y,
                 self.square_end_x,
@@ -108,68 +108,84 @@ class RandomArrangementObjectGrid:
                 self.current_column += 1
 
         # draw objects and remove from set
-        square_set = list(
+        available_grid_indices = list(
             range(0, (self.grid_size_horizontal * self.grid_size_vertical))
         )
 
-        excluded_areas = []
+        drawn_areas = []
 
-        while len(square_set) > 0:
-            start_index = random.choice(square_set)
+        while len(available_grid_indices) > 0:
+            start_index = random.choice(available_grid_indices)
             list_from_square_set_bigger_than_start_index = list(
-                filter(lambda i: i >= start_index, square_set)
+                filter(lambda i: i >= start_index, available_grid_indices)
             )
             end_index = random.choice(list_from_square_set_bigger_than_start_index)
             area_origin_x = min(
-                list_of_square_coords[start_index][0],
-                list_of_square_coords[start_index][2],
-                list_of_square_coords[end_index][0],
-                list_of_square_coords[end_index][2],
+                list_of_square_coordinates[start_index][0],
+                list_of_square_coordinates[start_index][2],
+                list_of_square_coordinates[end_index][0],
+                list_of_square_coordinates[end_index][2],
             )
             area_origin_y = min(
-                list_of_square_coords[start_index][1],
-                list_of_square_coords[start_index][3],
-                list_of_square_coords[end_index][1],
-                list_of_square_coords[end_index][3],
+                list_of_square_coordinates[start_index][1],
+                list_of_square_coordinates[start_index][3],
+                list_of_square_coordinates[end_index][1],
+                list_of_square_coordinates[end_index][3],
             )
             area_end_x = max(
-                list_of_square_coords[start_index][0],
-                list_of_square_coords[start_index][2],
-                list_of_square_coords[end_index][0],
-                list_of_square_coords[end_index][2],
+                list_of_square_coordinates[start_index][0],
+                list_of_square_coordinates[start_index][2],
+                list_of_square_coordinates[end_index][0],
+                list_of_square_coordinates[end_index][2],
             )
             area_end_y = max(
-                list_of_square_coords[start_index][1],
-                list_of_square_coords[start_index][3],
-                list_of_square_coords[end_index][1],
-                list_of_square_coords[end_index][3],
+                list_of_square_coordinates[start_index][1],
+                list_of_square_coordinates[start_index][3],
+                list_of_square_coordinates[end_index][1],
+                list_of_square_coordinates[end_index][3],
             )
 
-            should_exclude = False
-            for excluded in excluded_areas:
-                excluded_start_x = round(excluded[0], 3)
-                excluded_start_y = round(excluded[1], 3)
-                excluded_end_x = round(excluded[2], 3)
-                excluded_end_y = round(excluded[3], 3)
+            drawing_area_overlaps = False
+            for drawn_area in drawn_areas:
+                excluded_area_start_x = round(drawn_area[0], 3)
+                excluded_area_start_y = round(drawn_area[1], 3)
+                excluded_area_end_x = round(drawn_area[2], 3)
+                excluded_area_end_y = round(drawn_area[3], 3)
+                rounded_area_origin_x = round(area_origin_x, 3)
+                rounded_area_origin_y = round(area_origin_y, 3)
+                rounded_area_end_x = round(area_end_x, 3)
+                rounded_area_end_y = round(area_end_y, 3)
                 if (
-                    excluded_start_x <= round(area_origin_x, 3) <= excluded_end_x
-                    or excluded_start_x <= round(area_end_x, 3) <= excluded_end_x
-                    or round(area_origin_x, 3)
-                    <= excluded_start_x
-                    <= round(area_end_x, 3)
-                    or round(area_origin_x, 3) <= excluded_end_x <= round(area_end_x, 3)
+                    excluded_area_start_x
+                    <= rounded_area_origin_x
+                    <= excluded_area_end_x
+                    or excluded_area_start_x
+                    <= rounded_area_end_x
+                    <= excluded_area_end_x
+                    or rounded_area_origin_x
+                    <= excluded_area_start_x
+                    <= rounded_area_end_x
+                    or rounded_area_origin_x
+                    <= excluded_area_end_x
+                    <= rounded_area_end_x
                 ) and (
-                    excluded_start_y <= round(area_origin_y, 3) <= excluded_end_y
-                    or excluded_start_y <= round(area_end_y, 3) <= excluded_end_y
-                    or round(area_origin_y, 3)
-                    <= excluded_start_y
-                    <= round(area_end_y, 3)
-                    or round(area_origin_y, 3) <= excluded_end_y <= round(area_end_y, 3)
+                    excluded_area_start_y
+                    <= rounded_area_origin_y
+                    <= excluded_area_end_y
+                    or excluded_area_start_y
+                    <= rounded_area_end_y
+                    <= excluded_area_end_y
+                    or rounded_area_origin_y
+                    <= excluded_area_start_y
+                    <= rounded_area_end_y
+                    or rounded_area_origin_y
+                    <= excluded_area_end_y
+                    <= rounded_area_end_y
                 ):
-                    should_exclude = True
+                    drawing_area_overlaps = True
                     break
 
-            if should_exclude:
+            if drawing_area_overlaps:
                 continue
 
             self.object_logic(
@@ -180,14 +196,12 @@ class RandomArrangementObjectGrid:
                 area_end_y=area_end_y,
             )
 
-            excluded_areas.append(
-                [area_origin_x, area_origin_y, area_end_x, area_end_y]
-            )
+            drawn_areas.append([area_origin_x, area_origin_y, area_end_x, area_end_y])
 
             # remove from square set
             squares_to_remove = []
-            for square_index in square_set:
-                square_coordinates = list_of_square_coords[square_index]
+            for square_index in available_grid_indices:
+                square_coordinates = list_of_square_coordinates[square_index]
                 square_start_x = square_coordinates[0]
                 square_start_y = square_coordinates[1]
                 square_end_x = square_coordinates[2]
@@ -200,8 +214,10 @@ class RandomArrangementObjectGrid:
                 ):
                     squares_to_remove.append(square_index)
 
-            square_set = list(
-                filter(lambda item: item not in squares_to_remove, square_set)
+            available_grid_indices = list(
+                filter(
+                    lambda item: item not in squares_to_remove, available_grid_indices
+                )
             )
 
     def object_logic(

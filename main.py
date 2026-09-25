@@ -46,14 +46,14 @@ def run():
     setup_plotter(plotter)
     start_time = time.perf_counter()
     project = RandomArrangementObjectGrid(
-        grid_size_horizontal=4,
-        grid_size_vertical=4,
+        grid_size_horizontal=10,
+        grid_size_vertical=10,
         origin_x=effective_x_start(),
         origin_y=effective_y_start(),
         width=effective_width(),
         height=effective_height(),
         margin=0,
-        inset=0.05,
+        inset=0.025,
         draw_grid_lines=False,
     )
     project.draw_object_grid(plotter=plotter)
