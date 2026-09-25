@@ -1,8 +1,7 @@
 from utils.plotter_interface.visualizer.visualized_plotter import VisualizedPlotter
 from utils.plotter_interface.pen_plotter.pen_plotter import PenPlotter
 from utils.plotter_interface.PlotterInterface import PlotterInterface
-from projects.complete.envelope_address import Envelope
-from projects.margin import draw_margin
+from projects.random_arrangement_object_grid import RandomArrangementObjectGrid
 
 import time
 from utils.utils import (
@@ -46,21 +45,19 @@ def run():
 
     setup_plotter(plotter)
     start_time = time.perf_counter()
-    envelope = Envelope(
-        plotter=plotter,
-        envelope_origin_x=effective_x_start(),
-        envelope_origin_y=effective_y_start(),
-        envelope_width=effective_width(),
-        envelope_height=effective_height(),
-        from_name="",
-        from_line_one="",
-        from_line_two="",
-        to_name="",
-        to_line_one="",
-        to_line_two="",
+    project = RandomArrangementObjectGrid(
+        grid_size_horizontal=4,
+        grid_size_vertical=4,
+        origin_x=effective_x_start(),
+        origin_y=effective_y_start(),
+        width=effective_width(),
+        height=effective_height(),
+        margin=0,
+        inset=0.05,
+        draw_grid_lines=False,
     )
-    envelope.draw()
-    draw_margin(plotter=plotter, delta=-0.2)
+    project.draw_object_grid(plotter=plotter)
+
     end_time = time.perf_counter()
     print(f"Time Elapsed: {end_time - start_time:0.2f} seconds.")
 
