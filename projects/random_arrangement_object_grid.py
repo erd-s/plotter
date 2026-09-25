@@ -117,18 +117,44 @@ class RandomArrangementObjectGrid:
         excluded_areas = []
 
         while len(square_set) > 0:
-            print(f"square set length = {len(square_set)}")
             start_index = random.choice(square_set)
             list_from_square_set_bigger_than_start_index = list(
                 filter(lambda i: i >= start_index, square_set)
             )
             end_index = random.choice(list_from_square_set_bigger_than_start_index)
-            print(f"random squares = {start_index, end_index}")
-            area_origin_x = list_of_square_coords[start_index][0]
-            area_origin_y = list_of_square_coords[start_index][1]
-            area_end_x = list_of_square_coords[end_index][2]
-            area_end_y = list_of_square_coords[end_index][3]
-
+            area_origin_x = min(
+                list_of_square_coords[start_index][0],
+                list_of_square_coords[start_index][2],
+                list_of_square_coords[end_index][0],
+                list_of_square_coords[end_index][2],
+            )
+            area_origin_y = min(
+                list_of_square_coords[start_index][1],
+                list_of_square_coords[start_index][3],
+                list_of_square_coords[end_index][1],
+                list_of_square_coords[end_index][3],
+            )
+            area_end_x = max(
+                list_of_square_coords[start_index][0],
+                list_of_square_coords[start_index][2],
+                list_of_square_coords[end_index][0],
+                list_of_square_coords[end_index][2],
+            )
+            area_end_y = max(
+                list_of_square_coords[start_index][1],
+                list_of_square_coords[start_index][3],
+                list_of_square_coords[end_index][1],
+                list_of_square_coords[end_index][3],
+            )
+            print(
+                f"""
+            random squares = {start_index, end_index}
+            area_origin_x: {area_origin_x}
+            area_origin_y: {area_origin_y}
+            area_end_x: {area_end_x}
+            area_end_y: {area_end_y}
+            """
+            )
             should_exclude = False
             for excluded in excluded_areas:
                 excluded_start_x = excluded[0]
@@ -136,12 +162,14 @@ class RandomArrangementObjectGrid:
                 excluded_end_x = excluded[2]
                 excluded_end_y = excluded[3]
                 if (
-                    excluded_start_x >= area_origin_x
-                    and excluded_start_y >= area_origin_y
-                    and excluded_end_x <= area_end_x
-                    and excluded_end_y <= area_end_y
+                    excluded_start_x >= area_origin_x >= excluded_end_x
+                    or excluded_start_x >= area_end_x >= excluded_end_x
+                ) and (
+                    excluded_start_y >= area_origin_y >= excluded_end_y
+                    or excluded_start_y >= area_end_y >= excluded_end_y
                 ):
                     should_exclude = True
+                    print(f"skipping {start_index, end_index}")
                     break
 
             if should_exclude:
@@ -174,8 +202,6 @@ class RandomArrangementObjectGrid:
                     and square_end_y <= area_end_y
                 ):
                     squares_to_remove.append(square_index)
-
-            print(f"removing {squares_to_remove} from {square_set}")
 
             square_set = list(
                 filter(lambda item: item not in squares_to_remove, square_set)
