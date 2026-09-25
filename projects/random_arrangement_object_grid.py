@@ -107,8 +107,6 @@ class RandomArrangementObjectGrid:
                 # move right
                 self.current_column += 1
 
-        print(f"list of coordinates:")
-
         # draw objects and remove from set
         square_set = list(
             range(0, (self.grid_size_horizontal * self.grid_size_vertical))
@@ -146,30 +144,29 @@ class RandomArrangementObjectGrid:
                 list_of_square_coords[end_index][1],
                 list_of_square_coords[end_index][3],
             )
-            print(
-                f"""
-            random squares = {start_index, end_index}
-            area_origin_x: {area_origin_x}
-            area_origin_y: {area_origin_y}
-            area_end_x: {area_end_x}
-            area_end_y: {area_end_y}
-            """
-            )
+
             should_exclude = False
             for excluded in excluded_areas:
-                excluded_start_x = excluded[0]
-                excluded_start_y = excluded[1]
-                excluded_end_x = excluded[2]
-                excluded_end_y = excluded[3]
+                excluded_start_x = round(excluded[0], 3)
+                excluded_start_y = round(excluded[1], 3)
+                excluded_end_x = round(excluded[2], 3)
+                excluded_end_y = round(excluded[3], 3)
                 if (
-                    excluded_start_x >= area_origin_x >= excluded_end_x
-                    or excluded_start_x >= area_end_x >= excluded_end_x
+                    excluded_start_x <= round(area_origin_x, 3) <= excluded_end_x
+                    or excluded_start_x <= round(area_end_x, 3) <= excluded_end_x
+                    or round(area_origin_x, 3)
+                    <= excluded_start_x
+                    <= round(area_end_x, 3)
+                    or round(area_origin_x, 3) <= excluded_end_x <= round(area_end_x, 3)
                 ) and (
-                    excluded_start_y >= area_origin_y >= excluded_end_y
-                    or excluded_start_y >= area_end_y >= excluded_end_y
+                    excluded_start_y <= round(area_origin_y, 3) <= excluded_end_y
+                    or excluded_start_y <= round(area_end_y, 3) <= excluded_end_y
+                    or round(area_origin_y, 3)
+                    <= excluded_start_y
+                    <= round(area_end_y, 3)
+                    or round(area_origin_y, 3) <= excluded_end_y <= round(area_end_y, 3)
                 ):
                     should_exclude = True
-                    print(f"skipping {start_index, end_index}")
                     break
 
             if should_exclude:
