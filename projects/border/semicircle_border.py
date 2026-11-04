@@ -131,8 +131,9 @@ def draw_semicircle_border_simple(
     end_x = origin_x + width
     end_y = origin_y + height
 
+    wave_paths = []
+
     # draw top
-    top_paths = []
     for i in range(horizontal_iterations):
         x = origin_x + (i * actual_diameter) + actual_radius
         y = origin_y + radius
@@ -143,14 +144,11 @@ def draw_semicircle_border_simple(
             rotation=-90 if i % 2 == 0 else 90,
         )
         for point in path:
-            top_paths.append(point)
-
-    plotter.draw_path(top_paths)
+            wave_paths.append(point)
 
     # draw right
     actual_vertical_radius = height / vertical_iterations / 2
     actual_vertical_diameter = actual_vertical_radius * 2
-    right_paths = []
     for i in range(vertical_iterations):
         x = end_x
         y = origin_y + (i * actual_vertical_diameter)
@@ -161,24 +159,23 @@ def draw_semicircle_border_simple(
             rotation=0 if i % 2 == 0 else -180,
         )
         for point in path:
-            right_paths.append(point)
-
-    plotter.draw_path(right_paths)
+            wave_paths.append(point)
 
     # draw bottom
     bottom_paths = []
     for i in range(horizontal_iterations):
         x = origin_x + (i * actual_diameter)
-        path = semicircle_path(
+        bottom_path = semicircle_path(
             origin_x=x + actual_vertical_radius,
             origin_y=end_y - actual_vertical_radius,
             radius=actual_vertical_radius,
             rotation=90 if i % 2 == 0 else -90,
         )
-        for point in path:
-            bottom_paths.append(point)
+        bottom_paths.insert(0, reversed(bottom_path))
 
-    plotter.draw_path(bottom_paths)
+    for path in bottom_paths:
+        for point in path:
+            wave_paths.append(point)
 
     # draw left
     left_paths = []
@@ -192,10 +189,13 @@ def draw_semicircle_border_simple(
             radius=actual_vertical_radius,
             rotation=-180 if i % 2 == 0 else 0,
         )
-        for point in path:
-            left_paths.append(point)
+        left_paths.insert(0, reversed(path))
 
-    plotter.draw_path(left_paths)
+    for path in left_paths:
+        for point in path:
+            wave_paths.append(point)
+
+    plotter.draw_path(wave_paths)
 
 
 def draw_semicircle_border_sides_only(
