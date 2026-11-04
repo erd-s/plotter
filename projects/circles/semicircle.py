@@ -18,7 +18,7 @@ def draw_semicircle(
 
 def semicircle_path(origin_x: float, origin_y: float, radius: float, rotation: int = 0):
     path_points = []
-    steps = int(radius * 100) if (int(radius * 100)) > 30 else 30
+    steps = int(radius * 100) if (int(radius * 100)) > 20 else 20
 
     # quadrant I
     for i in range(steps + 1):
