@@ -1,13 +1,13 @@
 # A5 Vertical Orientation
 # 2.135 margin for 4x4
 DOC_HEIGHT = 8.27
-MARGIN_TOP = 2.135
-MARGIN_BOTTOM = 2.135
+MARGIN_TOP = 0.2
+MARGIN_BOTTOM = 0.2
 #
 # # 0.915 margin for 4x4
 DOC_WIDTH = 5.83
-MARGIN_LEFT = 0.915
-MARGIN_RIGHT = 0.915
+MARGIN_LEFT = 0.2
+MARGIN_RIGHT = 0.2
 
 # A5 Horizontal Orientation
 # DOC_HEIGHT = 5.83

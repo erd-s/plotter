@@ -3,6 +3,7 @@ from projects.circles.circle_lines import (
     draw_lined_circle_bottom_half,
     draw_lined_circle_top_half,
 )
+from projects.circles.semicircle import draw_semicircle
 
 
 def draw_semicircle_border(
@@ -105,6 +106,81 @@ def draw_semicircle_border(
                 line_interval=semicircle_line_interval,
                 angle=-90,
             )
+
+
+def draw_semicircle_border_simple(
+    plotter: PlotterInterface,
+    origin_x: float,
+    origin_y: float,
+    width: float,
+    height: float,
+    radius: float,
+):
+    diameter = radius * 2
+    horizontal_iterations = round(width / diameter)
+    if horizontal_iterations % 2 == 0:
+        horizontal_iterations += 1
+
+    actual_radius = width / horizontal_iterations / 2
+    actual_diameter = actual_radius * 2
+
+    vertical_iterations = round(height / actual_diameter)
+    if vertical_iterations % 2 == 0:
+        vertical_iterations += 1
+
+    end_x = origin_x + width
+    end_y = origin_y + height
+
+    # draw top
+    for i in range(horizontal_iterations):
+        x = origin_x + (i * actual_diameter) + actual_radius
+        y = origin_y + radius
+        draw_semicircle(
+            plotter=plotter,
+            origin_x=x,
+            origin_y=y,
+            radius=actual_radius,
+            rotation=-90 if i % 2 == 0 else 90,
+        )
+
+    # draw right
+    actual_vertical_radius = height / vertical_iterations / 2
+    actual_vertical_diameter = actual_vertical_radius * 2
+    for i in range(vertical_iterations):
+        x = end_x
+        y = origin_y + (i * actual_vertical_diameter)
+
+        draw_semicircle(
+            plotter=plotter,
+            origin_x=x - actual_vertical_radius,
+            origin_y=y + actual_vertical_radius,
+            radius=actual_vertical_radius,
+            rotation=0 if i % 2 == 0 else -180,
+        )
+
+    # draw bottom
+    for i in range(horizontal_iterations):
+        x = origin_x + (i * actual_diameter)
+        y = end_y
+        draw_semicircle(
+            plotter=plotter,
+            origin_x=x + actual_vertical_radius,
+            origin_y=end_y - actual_vertical_radius,
+            radius=actual_vertical_radius,
+            rotation=90 if i % 2 == 0 else -90,
+        )
+
+    # draw left
+    for i in range(vertical_iterations):
+        x = origin_x
+        y = origin_y + (i * actual_vertical_diameter)
+        draw_semicircle(
+            plotter=plotter,
+            origin_x=x + actual_vertical_radius,
+            origin_y=y + actual_vertical_radius,
+            radius=actual_vertical_radius,
+            rotation=-180 if i % 2 == 0 else 0,
+        )
 
 
 def draw_semicircle_border_sides_only(

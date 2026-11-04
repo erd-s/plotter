@@ -1,4 +1,5 @@
 from utils.plotter_interface import PlotterInterface
+from utils.transform import rotated_path
 import math
 
 
@@ -7,9 +8,13 @@ def draw_semicircle(
     origin_x: float,
     origin_y: float,
     radius: float,
+    rotation: int = 0,
 ):
     path_points = semicircle_path(origin_x, origin_y, radius)
-    plotter.draw_path(path_points)
+    path_with_rotation = rotated_path(
+        path_points, degrees=rotation, rotation_x=origin_x, rotation_y=origin_y
+    )
+    plotter.draw_path(path_with_rotation)
 
 
 def semicircle_path(
