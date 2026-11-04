@@ -3,7 +3,7 @@ from projects.circles.circle_lines import (
     draw_lined_circle_bottom_half,
     draw_lined_circle_top_half,
 )
-from projects.circles.semicircle import draw_semicircle
+from projects.circles.semicircle import semicircle_path
 
 
 def draw_semicircle_border(
@@ -132,55 +132,70 @@ def draw_semicircle_border_simple(
     end_y = origin_y + height
 
     # draw top
+    top_paths = []
     for i in range(horizontal_iterations):
         x = origin_x + (i * actual_diameter) + actual_radius
         y = origin_y + radius
-        draw_semicircle(
-            plotter=plotter,
+        path = semicircle_path(
             origin_x=x,
             origin_y=y,
             radius=actual_radius,
             rotation=-90 if i % 2 == 0 else 90,
         )
+        for point in path:
+            top_paths.append(point)
+
+    plotter.draw_path(top_paths)
 
     # draw right
     actual_vertical_radius = height / vertical_iterations / 2
     actual_vertical_diameter = actual_vertical_radius * 2
+    right_paths = []
     for i in range(vertical_iterations):
         x = end_x
         y = origin_y + (i * actual_vertical_diameter)
-
-        draw_semicircle(
-            plotter=plotter,
+        path = semicircle_path(
             origin_x=x - actual_vertical_radius,
             origin_y=y + actual_vertical_radius,
             radius=actual_vertical_radius,
             rotation=0 if i % 2 == 0 else -180,
         )
+        for point in path:
+            right_paths.append(point)
+
+    plotter.draw_path(right_paths)
 
     # draw bottom
+    bottom_paths = []
     for i in range(horizontal_iterations):
         x = origin_x + (i * actual_diameter)
-        y = end_y
-        draw_semicircle(
-            plotter=plotter,
+        path = semicircle_path(
             origin_x=x + actual_vertical_radius,
             origin_y=end_y - actual_vertical_radius,
             radius=actual_vertical_radius,
             rotation=90 if i % 2 == 0 else -90,
         )
+        for point in path:
+            bottom_paths.append(point)
+
+    plotter.draw_path(bottom_paths)
 
     # draw left
+    left_paths = []
+
     for i in range(vertical_iterations):
         x = origin_x
         y = origin_y + (i * actual_vertical_diameter)
-        draw_semicircle(
-            plotter=plotter,
+        path = semicircle_path(
             origin_x=x + actual_vertical_radius,
             origin_y=y + actual_vertical_radius,
             radius=actual_vertical_radius,
             rotation=-180 if i % 2 == 0 else 0,
         )
+        for point in path:
+            left_paths.append(point)
+
+    plotter.draw_path(left_paths)
 
 
 def draw_semicircle_border_sides_only(

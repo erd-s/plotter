@@ -10,18 +10,13 @@ def draw_semicircle(
     radius: float,
     rotation: int = 0,
 ):
-    path_points = semicircle_path(origin_x, origin_y, radius)
-    path_with_rotation = rotated_path(
-        path_points, degrees=rotation, rotation_x=origin_x, rotation_y=origin_y
+    path_points = semicircle_path(
+        origin_x=origin_x, origin_y=origin_y, radius=radius, rotation=rotation
     )
-    plotter.draw_path(path_with_rotation)
+    plotter.draw_path(path_points)
 
 
-def semicircle_path(
-    origin_x: float,
-    origin_y: float,
-    radius: float,
-):
+def semicircle_path(origin_x: float, origin_y: float, radius: float, rotation: int = 0):
     path_points = []
     steps = int(radius * 100) if (int(radius * 100)) > 30 else 30
 
@@ -46,4 +41,10 @@ def semicircle_path(
         y = y_list[i]
         path_points.append([x, y])
 
-    return path_points
+    path_rotated = rotated_path(
+        path=path_points, degrees=rotation, rotation_x=origin_x, rotation_y=origin_y
+    )
+    path_rotated = sorted(
+        path_rotated, key=lambda p: p[0] if rotation == 90 or rotation == -90 else p[1]
+    )
+    return path_rotated
