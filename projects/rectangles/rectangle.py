@@ -180,15 +180,14 @@ def draw_dashed_rectangle_with_origin(
     space_between_lines: float,
     angle=0,
 ):
-    long_side_length = height if height > width else width
-    short_side_length = width if height > width else height
-    int(long_side_length / space_between_lines)
-    lines_short = int(short_side_length / space_between_lines)
 
-    for i in range(lines_short):
-        x_start = origin_x + (i * space_between_lines)
+    number_of_iterations = int(width / space_between_lines)
+    actual_space_between_lines = width / number_of_iterations
+
+    for i in range(number_of_iterations):
+        x_start = origin_x + (i * actual_space_between_lines)
         y_start = origin_y
-        x_end = origin_x + ((i + 1) * (space_between_lines))
+        x_end = origin_x + (i * actual_space_between_lines)
         y_end = origin_y + height
 
         plotter.moveto(x_start, y_start)

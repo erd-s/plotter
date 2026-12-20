@@ -50,7 +50,7 @@ def run():
         plotter=plotter,
         origin_x=effective_x_start(),
         origin_y=effective_y_start(),
-        height=effective_height(),
+        height=effective_width(),
         width=effective_width(),
         space_between_lines=0.1,
     )
