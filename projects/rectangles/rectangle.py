@@ -195,11 +195,10 @@ def draw_dashed_rectangle_with_origin(
         x_end = origin_x + (i * actual_space_between_lines) if angle == 0 else origin_x
         y_end = (
             origin_y + (i * y_distance_between_lines)
-            if angle != 0
+            if angle > 0
             else origin_y + height
         )
 
-        print(f"line path: {x_start, y_start}, {x_end, y_end}")
         plotter.moveto(x_start, y_start)
         plotter.lineto(x_end, y_end)
 
@@ -209,10 +208,10 @@ def draw_dashed_rectangle_with_origin(
                 continue
 
             x_start = origin_x + width
-            y_start = origin_y + (i * actual_space_between_lines)
+            y_start = origin_y + (i * y_distance_between_lines)
 
-            x_end = origin_x + (i * actual_space_between_lines)
-            y_end = origin_y + height
+            x_end = origin_x + ((i) * actual_space_between_lines)
+            y_end = origin_y + (y_distance_between_lines * (number_of_iterations - 1))
 
             print(f"line path: {x_start, y_start}, {x_end, y_end}")
             plotter.moveto(x_start, y_start)
