@@ -203,15 +203,26 @@ def draw_dashed_rectangle_with_origin(
         plotter.lineto(x_end, y_end)
 
     if angle != 0:
-        for i in range(number_of_iterations):
+        number_of_vertical_lines = int(height / y_distance_between_lines)
+
+        for i in range(number_of_vertical_lines):
             if i == 0:
                 continue
 
             x_start = origin_x + width
             y_start = origin_y + (i * y_distance_between_lines)
 
-            x_end = origin_x + ((i) * actual_space_between_lines)
-            y_end = origin_y + (y_distance_between_lines * (number_of_iterations - 1))
+            x_end = origin_x
+            y_end = (
+                origin_y
+                + (y_distance_between_lines * (number_of_iterations - 1))
+                + (i * y_distance_between_lines)
+            )
+
+            origin_y_end = origin_y + height
+            if y_end > origin_y_end:
+                y_end = origin_y_end
+                x_end = origin_x + 666  # plus what
 
             print(f"line path: {x_start, y_start}, {x_end, y_end}")
             plotter.moveto(x_start, y_start)
