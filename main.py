@@ -56,7 +56,7 @@ def run():
         height=effective_width(),
         width=effective_width(),
         space_between_lines=0.1,
-        angle=30,
+        angle=0,
     )
     draw_rectangle_with_origin(
         plotter=plotter,
