@@ -180,12 +180,14 @@ def draw_dashed_rectangle_with_origin(
     space_between_lines: float,
     angle=0,
 ):
-    print(f"rect h: {height}, w: {width}")
     number_of_iterations = int(width / space_between_lines)
     actual_space_between_lines = width / (number_of_iterations - 1)
 
     radian = radians(angle)
+    print("")
+    print(f"rect h: {height}, w: {width}")
     print(f"angle: {angle}, radian: {radian}")
+    print("")
     y_distance_between_lines = tan(radian) * actual_space_between_lines
 
     for i in range(number_of_iterations):
@@ -197,6 +199,11 @@ def draw_dashed_rectangle_with_origin(
             if angle > 0
             else origin_y + height
         )
+
+        if y_end > (origin_y + height):
+            opp_length = tan(radians(90 + angle)) * height
+            y_end = origin_y + height
+            x_end = x_start + opp_length
 
         plotter.moveto(x_start, y_start)
         plotter.lineto(x_end, y_end)
@@ -224,15 +231,6 @@ def draw_dashed_rectangle_with_origin(
                 opp_length = tan(radians(90 - angle)) * adj_length
 
                 x_delta = width - opp_length
-
-                print(
-                    f"""
-                    adjacent length: {adj_length},
-                    opposite length: {opp_length},
-                    x_delta: {x_delta}
-                 """
-                )
-
                 y_end = origin_y_end
                 x_end = origin_x + x_delta
 

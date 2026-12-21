@@ -1,3 +1,5 @@
+import random
+
 from utils.plotter_interface.visualizer.visualized_plotter import VisualizedPlotter
 from utils.plotter_interface.pen_plotter.pen_plotter import PenPlotter
 from utils.plotter_interface.PlotterInterface import PlotterInterface
@@ -53,10 +55,10 @@ def run():
         plotter=plotter,
         origin_x=effective_x_start(),
         origin_y=effective_y_start(),
-        height=effective_width(),
-        width=effective_width(),
+        height=2,
+        width=4,
         space_between_lines=0.1,
-        angle=0,
+        angle=random.randint(0, 90),
     )
     draw_rectangle_with_origin(
         plotter=plotter,
