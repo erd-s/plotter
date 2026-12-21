@@ -181,7 +181,7 @@ def draw_dashed_rectangle_with_origin(
     angle=0,
 ):
     number_of_iterations = int(width / space_between_lines)
-    actual_space_between_lines = width / (number_of_iterations - 1)
+    actual_space_between_lines = width / (number_of_iterations)
 
     radian = radians(angle)
     print("")
@@ -209,20 +209,18 @@ def draw_dashed_rectangle_with_origin(
         plotter.lineto(x_end, y_end)
 
     if angle != 0:
-        number_of_vertical_lines = int(height / y_distance_between_lines)
+        number_of_vertical_iterations = int(height / y_distance_between_lines) + 1
+        actual_y_distance_between_lines = height / number_of_vertical_iterations
 
-        for i in range(number_of_vertical_lines):
-            if i == 0:
-                continue
-
+        for i in range(number_of_vertical_iterations):
             x_start = origin_x + width
-            y_start = origin_y + (i * y_distance_between_lines)
+            y_start = origin_y + (i * actual_y_distance_between_lines)
 
             x_end = origin_x
             y_end = (
                 origin_y
-                + (y_distance_between_lines * (number_of_iterations - 1))
-                + (i * y_distance_between_lines)
+                + (y_distance_between_lines * number_of_iterations)
+                + (i * actual_y_distance_between_lines)
             )
 
             origin_y_end = origin_y + height
