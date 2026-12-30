@@ -184,10 +184,7 @@ def draw_dashed_rectangle_with_origin(
     actual_space_between_lines = width / (number_of_iterations)
 
     radian = radians(angle)
-    print("")
-    print(f"rect h: {height}, w: {width}")
-    print(f"angle: {angle}, radian: {radian}")
-    print("")
+
     y_distance_between_lines = tan(radian) * actual_space_between_lines
 
     for i in range(number_of_iterations):

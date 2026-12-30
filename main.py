@@ -1,10 +1,10 @@
+import random
+
 from utils.plotter_interface.visualizer.visualized_plotter import VisualizedPlotter
 from utils.plotter_interface.pen_plotter.pen_plotter import PenPlotter
 from utils.plotter_interface.PlotterInterface import PlotterInterface
-from projects.complete.letter_border import draw_letter_border
-from projects.rectangles.rectangle import (
-    draw_dashed_rectangle_with_origin,
-    draw_rectangle_with_origin,
+from projects.complete.dashed_rectangle_random_arrangement_object_grid import (
+    DashedRectangleRandomArrangementObjectGrid,
 )
 
 import time
@@ -39,7 +39,7 @@ def tear_down_plotter(plotter):
 
 
 def run():
-    plotter = VisualizedPlotter(
+    plotter = PenPlotter(
         clip_to_bounds=False,
         x_min=effective_x_start(),
         x_max=effective_x_end(),
@@ -50,18 +50,23 @@ def run():
     setup_plotter(plotter)
     start_time = time.perf_counter()
 
-    height = 4
-    width = 4
+    random_angle = random.randint(35, 55)
 
-    draw_dashed_rectangle_with_origin(
-        plotter=plotter,
+    project = DashedRectangleRandomArrangementObjectGrid(
+        grid_size_horizontal=7,
+        grid_size_vertical=7,
         origin_x=effective_x_start(),
         origin_y=effective_y_start(),
-        height=height,
-        width=width,
-        space_between_lines=0.1,
-        angle=0,
+        width=effective_width(),
+        height=effective_height(),
+        space_between_lines=0.06,
+        angle=random_angle,
+        margin=0,
+        inset=0.015,
+        draw_grid_lines=False,
     )
+    project.draw_object_grid(plotter=plotter)
+
     end_time = time.perf_counter()
     print(f"Time Elapsed: {end_time - start_time:0.2f} seconds.")
 
