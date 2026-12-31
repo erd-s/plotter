@@ -171,6 +171,40 @@ def draw_filled_rectangle_with_origin(
         plotter.draw_path(points)
 
 
+def draw_expanding_rectangle_with_origin(
+    plotter: PlotterInterface,
+    origin_x: float,
+    origin_y: float,
+    height: float,
+    width: float,
+    pen_width_mm: float,
+):
+    pen_width_in = (pen_width_mm * 0.039) * 0.7
+    center_x = origin_x + (width / 2)
+    center_y = origin_y + (height / 2)
+    aspect_ratio = height / width
+
+    current_width = pen_width_in
+    current_height = pen_width_in
+    i = 0
+
+    while current_height <= height:
+        i += 0.4
+        current_height += (pen_width_in / 12) * i * aspect_ratio
+        current_width += (pen_width_in / 12) * i
+        if current_height < pen_width_in or current_width < pen_width_in:
+            current_height = pen_width_in * aspect_ratio
+            current_width = pen_width_in
+
+        draw_rectangle(
+            plotter=plotter,
+            height=current_height,
+            width=current_width,
+            center_x=center_x,
+            center_y=center_y,
+        )
+
+
 def draw_dashed_rectangle_with_origin(
     plotter: PlotterInterface,
     origin_x: float,

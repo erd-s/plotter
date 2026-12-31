@@ -21,7 +21,8 @@ class PenPlotter(PlotterInterface):
             y_max=y_max,
         )
         self.plotter = NextDraw()
-        self.plotter.options.speed_pendown = 5
+        self.plotter.interactive()
+        self.plotter.options.pen_rate_lower = 30
 
     def disconnect(self):
         self.plotter.penup()

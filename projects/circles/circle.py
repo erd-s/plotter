@@ -97,6 +97,31 @@ def draw_filled_circle(
             )
 
 
+def draw_orb(
+    plotter: PlotterInterface,
+    center_x: float,
+    center_y: float,
+    radius: float,
+    pen_width_mm: float,
+):
+    pen_width_in = (pen_width_mm * 0.039) * 0.7
+    current_radius = pen_width_in
+    i = 0
+
+    while current_radius <= radius:
+        i += 0.5
+
+        draw_circle(
+            plotter=plotter,
+            center_x=center_x,
+            center_y=center_y,
+            radius=current_radius,
+        )
+        current_radius += (pen_width_in / 12) * i
+        if current_radius < pen_width_in:
+            current_radius = pen_width_in
+
+
 def filled_circle_paths(
     center_x: float,
     center_y: float,
